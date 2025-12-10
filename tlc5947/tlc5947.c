@@ -693,7 +693,7 @@ static void check_pattern_string(const char* pattern_str){
     }
 }
 
-static int atoi(const char *p) {
+static int tlc5947_atoi(const char *p) {
     int k = 0;
     while(((*p>='0')&&(*p<='9'))){
         k = (k << 3) + (k << 1) + (*p) - '0';
@@ -702,7 +702,7 @@ static int atoi(const char *p) {
     return k;
 }
 
-static float atof(const char *s){
+static float tlc5947_atof(const char *s){
     // This function stolen from either Rolf Neugebauer or Andrew Tolmach.
     // Probably Rolf.
     float a = 0.0;
@@ -779,7 +779,7 @@ static void tokenize_pattern_str(const char* s, token_t* pat, size_t len){
                 l++;
             while(isdigit(s[l]) || (s[l] == '.'))
                 l++;
-            pat[i].brightness.brightness = atof(s);
+            pat[i].brightness.brightness = tlc5947_atof(s);
             s += l;
             break;
         }
@@ -790,7 +790,7 @@ static void tokenize_pattern_str(const char* s, token_t* pat, size_t len){
             int l = 0;
             while(isdigit(s[l]))
                 l++;
-            pat[i].sleep.sleep_time = atoi(s);
+            pat[i].sleep.sleep_time = tlc5947_atoi(s);
             pat[i].sleep.remaining = 0;
             s += l;
             break;
@@ -801,7 +801,7 @@ static void tokenize_pattern_str(const char* s, token_t* pat, size_t len){
             int l = 0;
             while(isdigit(s[l]))
                 l++;
-            pat[i].push.value = atoi(s);
+            pat[i].push.value = tlc5947_atoi(s);
             s += l;
             dprintf("PUSH %d\r\n", (int)pat[i].push.value);
             break;
